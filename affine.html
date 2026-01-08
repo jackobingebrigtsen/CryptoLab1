@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Affine Cipher – Secure Communication</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1 class="title">🔐 Affine Cipher – Secure Communication Simulation</h1>
+
+<!-- STORY FLOW -->
+<div class="story-line">
+
+  <div class="story-box">
+    <h3>👤 Sender</h3>
+    <textarea id="plaintext" placeholder="Enter message"></textarea>
+    <input type="number" id="a" placeholder="Enter α (coprime with 26)">
+    <input type="number" id="b" placeholder="Enter β">
+    <button onclick="startAffine()">Encrypt & Send</button>
+  </div>
+
+  <div class="arrow">➡</div>
+
+  <div class="story-box">
+    <h3>🔒 Encrypted Message</h3>
+    <p id="encryptBox">---</p>
+  </div>
+
+  <div class="arrow">➡</div>
+
+  <div class="story-box network-box">
+    <h3>🌐 Network</h3>
+    <p id="networkBox">---</p>
+  </div>
+
+  <div class="arrow">➡</div>
+
+  <div class="story-box">
+    <h3>🔓 Decrypted Message</h3>
+    <p id="decryptBox">---</p>
+  </div>
+
+  <div class="arrow">➡</div>
+
+  <div class="story-box">
+    <h3>👤 Receiver</h3>
+    <p id="finalText">---</p>
+  </div>
+
+</div>
+
+<!-- MOVING TEXT -->
+<div id="movingText"></div>
+
+<!-- PROCESS -->
+<div class="process-container">
+  <h2>📘 Step-by-Step Affine Cipher Process</h2>
+  <a href="euclidean.html" target="_blank" style="color:#00c6ff; font-weight:bold;">
+      Open Extended Euclidean Algorithm
+  </a>
+  <div id="processSteps"></div>
+</div>
+
+<script src="euclidean.js"></script>
+<script src="affine.js"></script>
+</body>
+<!-- BACK TO HOME -->
+<div style="padding:15px;">
+  <a href="index.html">
+    <button>⬅ Back to Home</button>
+  </a>
+</div>
+</html>

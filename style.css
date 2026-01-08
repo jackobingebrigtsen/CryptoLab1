@@ -1,0 +1,122 @@
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #0f2027, #203a43);
+  color: white;
+  margin: 0;
+}
+
+.title {
+  text-align: center;
+  margin: 20px 0;
+}
+
+/* STORY FLOW */
+.story-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 20px;
+  position: relative;
+  border-bottom: 2px solid rgba(255,255,255,0.2);
+}
+
+.story-box {
+  width: 180px;
+  background: rgba(255,255,255,0.12);
+  padding: 15px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.network-box {
+  border: 2px dashed red;
+}
+
+.arrow {
+  font-size: 28px;
+  font-weight: bold;
+}
+
+textarea, input {
+  width: 100%;
+  margin: 6px 0;
+  padding: 6px;
+  border-radius: 6px;
+  border: none;
+}
+
+button {
+  padding: 6px 14px;
+  background: #00c6ff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+button:hover {
+  background: #f7971e;
+}
+
+/* MOVING TEXT */
+#movingText {
+  position: absolute;
+  top: 170px;
+  left: 80px;
+  padding: 8px 14px;
+  background: #f7971e;
+  color: black;
+  border-radius: 8px;
+  font-weight: bold;
+  display: none;
+  white-space: nowrap;
+}
+
+/* PROCESS AREA */
+.process-container {
+  padding: 20px;
+}
+
+.process-container h2 {
+  text-align: center;
+}
+
+table {
+  border-collapse: collapse;
+  margin: 20px auto;
+}
+
+th, td {
+  border: 1px solid white;
+  padding: 6px 10px;
+}
+
+.highlight {
+  background: #f7971e;
+  color: black;
+  font-weight: bold;
+}
+.note {
+  text-align: center;
+  font-size: 14px;
+  opacity: 0.8;
+  margin-top: 10px;
+}
+
+/* ===== FIX EUCLIDEAN TABLE ONLY ===== */
+
+.euclidean-process table {
+  border-collapse: collapse;
+  table-layout: fixed;      /* 🔥 THIS IS THE KEY */
+  width: 600px;             /* stable width */
+  margin: 20px auto;
+}
+
+.euclidean-process th,
+.euclidean-process td {
+  border: 1px solid #ffffff;
+  padding: 8px 10px;
+  text-align: center;
+  width: 20%;               /* equal column width */
+}

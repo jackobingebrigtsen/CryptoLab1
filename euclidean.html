@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Extended Euclidean Algorithm</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1 class="title">📐 Extended Euclidean Algorithm</h1>
+
+<div class="page-container euclidean-process">
+
+  <div class="input-box">
+    <input type="number" id="numA" placeholder="Enter a">
+    <input type="number" id="numB" placeholder="Enter b">
+    <button onclick="runEuclidean()">Compute</button>
+  </div>
+
+  <div id="euclidResult" class="result-box euclidean-process">
+    <!-- Table + steps injected by euclidean.js -->
+  </div>
+
+</div>
+
+<script src="euclidean.js"></script>
+</body>
+<!-- BACK TO HOME -->
+<div style="padding:15px;">
+  <a href="affine.html">
+    <button>⬅ Back to Affine</button>
+  </a>
+</div>
+</html>
