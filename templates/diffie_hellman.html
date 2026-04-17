@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Diffie-Hellman Key Exchange</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h1 class="title">Diffie-Hellman Key Exchange</h1>
+
+<div class="story-line">
+
+  <div class="story-box">
+    <h3>Public Setup</h3>
+    <input id="q" type="number" min="2" placeholder="Enter prime q">
+    <input id="alpha" type="number" min="2" placeholder="Enter primitive root alpha">
+    <input id="xa" type="number" min="1" placeholder="Enter private key XA">
+    <input id="xb" type="number" min="1" placeholder="Enter private key XB">
+    <button onclick="runDiffieHellman()">Generate Keys</button>
+  </div>
+
+  <div class="arrow">-></div>
+
+  <div class="story-box">
+    <h3>Public Keys</h3>
+    <p id="publicKeysBox">---</p>
+  </div>
+
+  <div class="arrow">-></div>
+
+  <div class="story-box network-box">
+    <h3>Exchange</h3>
+    <p id="exchangeBox">---</p>
+  </div>
+
+  <div class="arrow">-></div>
+
+  <div class="story-box">
+    <h3>Shared Secret</h3>
+    <p id="sharedSecretBox">---</p>
+  </div>
+
+</div>
+
+<div class="process-container">
+  <h2>Diffie-Hellman Details</h2>
+  <div class="output-box" id="keyInfo">Public values and shared secret will appear here.</div>
+  <pre id="processSteps"></pre>
+</div>
+
+<script src="{{ url_for('static', filename='diffie_hellman.js') }}"></script>
+
+<div style="padding:15px;">
+  <a href="{{ url_for('index') }}"><button>Back to Home</button></a>
+</div>
+
+</body>
+</html>

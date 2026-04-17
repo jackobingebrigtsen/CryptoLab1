@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Vigenère Cipher – Secure Communication</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h1 class="title">🔐 Vigenère Cipher – Secure Communication Simulation</h1>
+
+<!-- STORY FLOW -->
+<div class="story-line">
+
+  <div class="story-box">
+    <h3>👤 Sender</h3>
+    <textarea id="plaintext" placeholder="Enter message"></textarea>
+    <input type="text" id="key" placeholder="Enter key">
+    <button onclick="startProcess()">Encrypt & Send</button>
+  </div>
+
+  <div class="arrow">➡</div>
+
+  <div class="story-box">
+    <h3>🔒 Encrypted Message</h3>
+    <p id="encryptBox">---</p>
+  </div>
+
+  <div class="arrow">➡</div>
+
+  <div class="story-box network-box">
+    <h3>🌐 Network</h3>
+    <p id="networkBox">---</p>
+  </div>
+
+  <div class="arrow">➡</div>
+
+  <div class="story-box">
+    <h3>🔓 Decrypted Message</h3>
+    <p id="decryptBox">---</p>
+  </div>
+
+  <div class="arrow">➡</div>
+
+  <div class="story-box">
+    <h3>👤 Receiver</h3>
+    <p id="finalText">---</p>
+  </div>
+
+</div>
+
+<!-- MOVING TEXT -->
+<div id="movingText"></div>
+
+<!-- STEP BY STEP -->
+<div class="process-container">
+  <h2>📘 Step-by-Step Encryption & Decryption Process</h2>
+  <div id="processSteps"></div>
+</div>
+
+<script src="{{ url_for('static', filename='vigenere.js') }}"></script>
+</body>
+<!-- BACK TO HOME -->
+<div style="padding:15px;">
+  <a href="{{ url_for('index') }}">
+    <button>⬅ Back to Home</button>
+  </a>
+</div>
+</html>

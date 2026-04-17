@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Fermat's Little Theorem</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+<body>
+
+<h1 class="title">Fermat's Little Theorem – Interactive</h1>
+
+<div class="story-line">
+  <div class="story-box">
+    <h3>Input</h3>
+    <input id="a" placeholder="Enter base a">
+    <input id="p" placeholder="Enter prime p">
+    <button onclick="runFermat()">Compute</button>
+  </div>
+
+  <div class="arrow">➡</div>
+
+  <div class="story-box">
+    <h3>Result</h3>
+    <p id="resultBox">---</p>
+  </div>
+
+</div>
+
+<div class="process-container">
+  <h2>Computation Steps</h2>
+  <pre id="processSteps"></pre>
+</div>
+
+<script src="{{ url_for('static', filename='fermat.js') }}"></script>
+
+<!-- Back -->
+<div style="padding:15px;"><a href="{{ url_for('index') }}"><button>⬅ Back to Home</button></a></div>
+
+</body>
+</html>

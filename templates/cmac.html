@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>AES CMAC</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h1 class="title">AES-CMAC Authentication Flow</h1>
+
+<div class="story-line">
+
+  <div class="story-box">
+    <h3>Input</h3>
+    <textarea id="message" placeholder="Enter message"></textarea>
+    <input id="key" placeholder="AES key: 16/24/32 text chars or 32/48/64 hex chars">
+    <input id="tag" placeholder="Tag to verify (32 hex chars)">
+    <button onclick="computeCMAC()">Compute CMAC</button>
+    <button onclick="verifyCMAC()">Verify CMAC</button>
+  </div>
+
+  <div class="arrow">-></div>
+
+  <div class="story-box">
+    <h3>Generated Tag</h3>
+    <p id="tagBox">---</p>
+  </div>
+
+  <div class="arrow">-></div>
+
+  <div class="story-box network-box">
+    <h3>Verification</h3>
+    <p id="verifyBox">---</p>
+  </div>
+
+</div>
+
+<div class="process-container">
+  <h2>AES-CMAC Details</h2>
+  <div class="output-box" id="summaryBox">CMAC details will appear here.</div>
+  <pre id="processSteps"></pre>
+</div>
+
+<script src="{{ url_for('static', filename='cmac.js') }}"></script>
+
+<div style="padding:15px;">
+  <a href="{{ url_for('index') }}"><button>Back to Home</button></a>
+</div>
+
+</body>
+</html>

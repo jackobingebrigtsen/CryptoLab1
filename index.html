@@ -2,62 +2,62 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Classical Cryptography Simulator</title>
-  <link rel="stylesheet" href="style.css">
+  <title>Cryptography Simulator</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: white;
+      text-align: center;
+    }
+
+    h1 {
+      margin-top: 30px;
+    }
+
+    .container {
+      margin-top: 40px;
+    }
+
+    button {
+      width: 220px;
+      padding: 12px;
+      margin: 10px;
+      border: none;
+      border-radius: 8px;
+      background: #22c55e;
+      color: black;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #16a34a;
+    }
+  </style>
 </head>
+
 <body>
 
-<h1 class="title">🔐 Classical Cryptography Simulator</h1>
-<p style="text-align:center; opacity:0.85;">
-  Explore step-by-step encryption and decryption of classical ciphers
-</p>
+<h1>🔐 Cryptography Simulator</h1>
+<p>Explore Classical & Modern Cryptography Algorithms</p>
 
-<!-- MAIN MENU -->
-<div class="story-line" style="margin-top:30px;">
+<div class="container">
 
-  <!-- VIGENERE -->
-  <div class="story-box">
-    <h3>🔑 Vigenère Cipher</h3>
-    <p style="font-size:14px;">
-      Polyalphabetic substitution cipher using a repeating key.
-    </p>
-    <a href="vigenere.html">
-      <button>Open</button>
-    </a>
-  </div>
+  <a href="/vigenere"><button>🔑 Vigenère Cipher</button></a><br>
+  <a href="/playfair"><button>🔐 Playfair Cipher</button></a><br>
+  <a href="/affine"><button>📐 Affine Cipher</button></a><br>
+  <a href="/euclidean"><button>📊 Euclidean Algorithm</button></a><br>
+  <a href="/aes"><button>🔒 AES Encryption</button></a><br>
+  <a href="/des"><button>🔐 DES Encryption</button></a><br>
+  <a href="/fermat"><button>📘 Fermat Theorem</button></a><br>
 
-  <div class="arrow">➕</div>
-
-  <!-- PLAYFAIR -->
-  <div class="story-box">
-    <h3>🔐 Playfair Cipher</h3>
-    <p style="font-size:14px;">
-      Digraph substitution cipher using a 5×5 key matrix.
-    </p>
-    <a href="playfair.html">
-      <button>Open</button>
-    </a>
-  </div>
-
-  <div class="arrow">➕</div>
-
-  <!-- AFFINE -->
-  <div class="story-box">
-    <h3>📐 Affine Cipher</h3>
-    <p style="font-size:14px;">
-      Mathematical cipher using modular arithmetic.
-    </p>
-    <a href="affine.html">
-      <button>Open</button>
-    </a>
-  </div>
+  <!-- ✅ RSA ADDED -->
+  <a href="/rsa"><button>🔑 RSA Algorithm</button></a>
 
 </div>
-
-<!-- FOOTER NOTE -->
-<p class="note" style="margin-top:30px;">
-  📘 Designed for Cryptography Lab Demonstration & Learning
-</p>
 
 </body>
 </html>

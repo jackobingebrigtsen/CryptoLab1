@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>RSA Simulator</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      background: #0f172a;
+      color: white;
+    }
+
+    h1 {
+      margin-top: 20px;
+    }
+
+    input {
+      margin: 8px;
+      padding: 10px;
+      width: 220px;
+      border-radius: 6px;
+      border: none;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin-top: 15px;
+      background: #22c55e;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background: #16a34a;
+    }
+
+    pre {
+      background: #1e293b;
+      padding: 15px;
+      margin: 20px auto;
+      width: 60%;
+      text-align: left;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>🔐 RSA Algorithm Simulator</h1>
+
+<p>Enter values to perform encryption & decryption</p>
+
+<input id="p" placeholder="Enter p (prime)">
+<br>
+
+<input id="q" placeholder="Enter q (prime)">
+<br>
+
+<input id="e" placeholder="Enter e (0 for auto)">
+<br>
+
+<input id="message" placeholder="Enter message (< n)">
+<br>
+
+<button onclick="runRSA()">Run RSA</button>
+
+<pre id="output">Result will appear here...</pre>
+
+<script>
+function runRSA() {
+  const p = document.getElementById("p").value;
+  const q = document.getElementById("q").value;
+  const e = document.getElementById("e").value;
+  const message = document.getElementById("message").value;
+
+  fetch('/api/rsa', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      p: p,
+      q: q,
+      e: e,
+      message: message
+    })
+  })
+  .then(response => response.json())
+  .then(data => {
+
+    if (data.error) {
+      document.getElementById("output").innerText = "❌ " + data.error;
+      return;
+    }
+
+    document.getElementById("output").innerText =
+      "----- KEY GENERATION -----\n" +
+      "n = " + data.n + "\n" +
+      "phi(n) = " + data.phi + "\n" +
+      "e (public key) = " + data.e + "\n" +
+      "d (private key) = " + data.d + "\n\n" +
+
+      "----- ENCRYPTION -----\n" +
+      "Ciphertext = " + data.cipher + "\n\n" +
+
+      "----- DECRYPTION -----\n" +
+      "Decrypted Message = " + data.decrypted;
+
+  })
+  .catch(error => {
+    document.getElementById("output").innerText = "Error: " + error;
+  });
+}
+</script>
+
+</body>
+</html>

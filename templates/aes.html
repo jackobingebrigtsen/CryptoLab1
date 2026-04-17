@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>AES Cipher – Simultaneous Flow</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+<body>
+
+<h1 class="title">AES-128 – Encrypt & Decrypt Flow</h1>
+
+<div class="story-line">
+
+  <div class="story-box">
+    <h3>👤 Sender</h3>
+    <select id="blockMode" title="Select Block Mode">
+      <option value="ECB">ECB Mode</option>
+      <option value="CBC">CBC Mode</option>
+    </select>
+    <input id="pt" maxlength="16" placeholder="Enter 16-char plaintext">
+    <input id="key" maxlength="16" placeholder="Enter 16-char key">
+    <button onclick="startAES()">Encrypt & Send</button>
+  </div>
+
+  <div class="arrow">➡</div>
+
+  <div class="story-box">
+    <h3>Encrypted Message</h3>
+    <p id="encryptBox">---</p>
+  </div>
+
+  <div class="arrow">➡</div>
+
+  <div class="story-box network-box">
+    <h3>🌐 Network</h3>
+    <p id="networkBox">---</p>
+  </div>
+
+  <div class="arrow">➡</div>
+
+  <div class="story-box">
+    <h3>Decrypted Message</h3>
+    <p id="decryptBox">---</p>
+  </div>
+
+  <div class="arrow">➡</div>
+
+  <div class="story-box">
+    <h3>👤 Receiver</h3>
+    <p id="finalText">---</p>
+  </div>
+
+</div>
+
+<div id="movingText"></div>
+
+<div class="process-container">
+  <h2>📘 Step-by-Step AES Process</h2>
+  <pre id="processSteps"></pre>
+</div>
+
+<script src="{{ url_for('static', filename='aes.js') }}"></script>
+
+<!-- BACK TO HOME -->
+<div style="padding:15px;">
+  <a href="{{ url_for('index') }}"><button>⬅ Back to Home</button></a>
+</div>
+
+</body>
+</html>

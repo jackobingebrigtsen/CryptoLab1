@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>MD5 Hash</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h1 class="title">MD5 Hash Generator</h1>
+
+<div class="story-line">
+
+  <div class="story-box">
+    <h3>Input</h3>
+    <textarea id="message" placeholder="Enter message to hash"></textarea>
+    <button onclick="runMD5()">Generate MD5</button>
+  </div>
+
+  <div class="arrow">-></div>
+
+  <div class="story-box">
+    <h3>Message Bytes</h3>
+    <p id="messageHexBox">---</p>
+  </div>
+
+  <div class="arrow">-></div>
+
+  <div class="story-box network-box">
+    <h3>Digest</h3>
+    <p id="digestBox">---</p>
+  </div>
+
+</div>
+
+<div class="process-container">
+  <h2>MD5 Details</h2>
+  <div class="output-box" id="hashInfo">Message and digest details will appear here.</div>
+  <pre id="processSteps"></pre>
+</div>
+
+<script src="{{ url_for('static', filename='md5.js') }}"></script>
+
+<div style="padding:15px;">
+  <a href="{{ url_for('index') }}"><button>Back to Home</button></a>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Classical Cryptography Simulator</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="layout">
+
+  <!-- ============ LEFT SIDEBAR ============ -->
+  <div class="sidebar">
+    <h2>🔐 Crypto Lab</h2>
+
+    <button class="menu-btn" data-url="{{ url_for('vigenere_page') }}">
+      🔑 Vigenère Cipher
+    </button>
+
+    <button class="menu-btn" data-url="{{ url_for('playfair_page') }}">
+      🔐 Playfair Cipher
+    </button>
+
+    <button class="menu-btn" data-url="{{ url_for('affine_page') }}">
+      📐 Affine Cipher
+    </button>
+    <button class="menu-btn" data-url="{{ url_for('fermat_page') }}">
+      ∎ Fermat's Little Theorem
+    </button>
+    <button class="menu-btn" data-url="{{ url_for('rsa_page') }}">
+      RSA
+    </button>
+    <button class="menu-btn" data-url="{{ url_for('diffie_hellman_page') }}">
+      Diffie-Hellman
+    </button>
+    <button class="menu-btn" data-url="{{ url_for('md5_page') }}">
+      MD5
+    </button>
+    <button class="menu-btn" data-url="{{ url_for('cmac_page') }}">
+      AES CMAC
+    </button>
+    <button class="menu-btn" data-url="{{ url_for('aes_page') }}">
+      🔒 AES
+    </button>
+
+    <button class="menu-btn" data-url="{{ url_for('des_page') }}">
+      🔓 DES
+    </button>
+  </div>
+
+  <!-- ============ RIGHT CONTENT ============ -->
+  <div class="content">
+    <iframe id="contentFrame"></iframe>
+  </div>
+
+  <!-- ============ FLYING TEXT ============ -->
+  <div id="movingText">TEXT</div>
+
+  <!-- ============ SCRIPT ============ -->
+  <script>
+    const iframe = document.getElementById("contentFrame");
+    const buttons = document.querySelectorAll(".menu-btn");
+
+    buttons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        iframe.src = btn.dataset.url;
+      });
+    });
+
+    // Load default page safely
+    iframe.src = buttons[0].dataset.url;
+  </script>
+
+</body>
+</html>
