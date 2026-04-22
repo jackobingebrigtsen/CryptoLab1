@@ -1,78 +1,65 @@
-# Classical Cryptography Simulator - Flask Version
+# Classical Cryptography Simulator
 
-A Python Flask web application for simulating classical encryption ciphers with step-by-step visualization.
+A Flask web app for demonstrating classical and modern cryptography workflows in the browser, including RSA, AES, DES, Diffie-Hellman, CMAC, MD5, and more.
 
-## Features
+## Local Run
 
-- **Vigenère Cipher**: Polyalphabetic substitution cipher using a repeating key
-- **Playfair Cipher**: Digraph substitution cipher using a 5×5 key matrix
-- **Affine Cipher**: Mathematical cipher using modular arithmetic
-- **Extended Euclidean Algorithm**: Helper for computing modular inverses
+1. Install Python 3.10+.
+2. Install dependencies:
 
-## Installation
-
-1. **Install Python** (3.7+)
-
-2. **Install dependencies**:
 ```bash
 pip install -r requirements.txt
 ```
 
-## Running the Application
+3. Start the app:
 
 ```bash
 python app.py
 ```
 
-The application will be available at `http://localhost:5000`
+4. Open `http://localhost:5000`
 
-## Project Structure
+The app reads the `PORT` environment variable automatically, so it also works on hosted platforms.
 
+## Deploy As A Website
+
+This project is ready to deploy on common Python hosts.
+
+### Render
+
+1. Push this folder to GitHub.
+2. In Render, create a new `Web Service`.
+3. Connect the repository.
+4. Render will detect `render.yaml`, or you can use:
+   Build command: `pip install -r requirements.txt`
+   Start command: `gunicorn --bind 0.0.0.0:$PORT app:app`
+5. Deploy.
+
+Render-specific files already included:
+
+- `render.yaml`
+- `runtime.txt`
+- `.gitignore`
+
+### Railway / Heroku-style platforms
+
+This repo includes a `Procfile` with:
+
+```txt
+web: gunicorn --bind 0.0.0.0:$PORT app:app
 ```
-├── app.py                      # Flask main application
-├── requirements.txt            # Python dependencies
-├── ciphers/                    # Cipher implementations
-│   ├── __init__.py
-│   ├── vigenere.py
-│   ├── playfair.py
-│   ├── affine.py
-│   └── euclidean.py
-├── templates/                  # HTML templates
-│   ├── index.html
-│   ├── vigenere.html
-│   ├── playfair.html
-│   ├── affine.html
-│   └── euclidean.html
-└── static/                     # CSS and JavaScript
-    ├── style.css
-    ├── vigenere.js
-    ├── playfair.js
-    ├── affine.js
-    └── euclidean.js
-```
 
-## API Endpoints
+That is enough for platforms that look for a Procfile.
 
-### Vigenère Cipher
-- **POST** `/api/vigenere`
-- Body: `{ "plaintext": "message", "key": "key" }`
+## Main Files
 
-### Playfair Cipher
-- **POST** `/api/playfair`
-- Body: `{ "plaintext": "message", "key": "key" }`
+- `app.py`: Flask routes and API endpoints
+- `templates/`: HTML pages
+- `static/`: JavaScript and CSS
+- `requirements.txt`: Python dependencies
+- `render.yaml`: Render deployment config
 
-### Affine Cipher
-- **POST** `/api/affine`
-- Body: `{ "plaintext": "message", "alpha": 5, "beta": 8 }`
+## Notes
 
-### Extended Euclidean Algorithm
-- **POST** `/api/euclidean`
-- Body: `{ "a": 26, "b": 5 }`
-
-## About
-
-This is an educational tool for learning classical cryptography. It visualizes the encryption and decryption process step-by-step to help students understand how these algorithms work.
-
----
-
-**Designed for Cryptography Lab Demonstration & Learning**
+- Visit `/` for the home page and `/rsa` for the RSA simulator page.
+- The older root-level HTML files are not needed for deployment; Flask serves the versions inside `templates/`.
